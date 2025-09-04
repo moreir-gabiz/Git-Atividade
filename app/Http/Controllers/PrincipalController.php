@@ -20,4 +20,24 @@ class PrincipalController extends Controller
     {
         return view('profile');
     }
+
+    public function sobre()
+    {
+        return view('sobre');
+    }
+
+    public function contato()
+    {
+        return view('contato');
+    }
+
+    public function enviarContato(Request $request)
+{
+    $nome = $request->input('nome');
+    $email = $request->input('email');
+    $telefone = $request->input('telefone');
+
+    return view('contato-dados', compact('nome', 'email', 'telefone'));
+}
+
 }
